@@ -95,13 +95,13 @@ document.getElementById('downloadJsonBtn').onclick = downloadJSON;
 document.getElementById('clearAllBtn').onclick = clearAll;
 
 async function clearAll() {
-  if (!confirm('确定清空【全部】提交数据吗？编号将重置为 S001，此操作不可恢复。')) return;
+  if (!confirm('确定清空【全部】提交数据吗？编号将重置为 C001，此操作不可恢复。')) return;
   const typed = prompt('请输入"清空"两个字确认：');
   if (typed !== '清空') { alert('已取消'); return; }
   try {
     const res = await fetch('/api/admin/submissions?pwd=' + encodeURIComponent(adminPwd), { method: 'DELETE' });
     if (res.ok) {
-      alert('已清空全部数据，编号将从 S001 重新开始');
+      alert('已清空全部数据，编号将从 C001 重新开始');
       loadAll();
     } else {
       alert('清空失败');

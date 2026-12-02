@@ -45,7 +45,7 @@ if (DATABASE_URL) {
     return r.rows.map(x => ({
       id: x.id,
       sn: x.sn,
-      number: 'S' + String(x.sn).padStart(3, '0'),
+      number: 'C' + String(x.sn).padStart(3, '0'),
       createdAt: x.created_at,
       rings: x.rings,
       scenarios: x.scenarios,
@@ -56,7 +56,7 @@ if (DATABASE_URL) {
     const r = await pool.query('DELETE FROM submissions WHERE id = $1 RETURNING id', [id]);
     return r.rowCount > 0;
   };
-  // 清空全部数据并重置编号序列（下一次从 S001 开始）
+  // 清空全部数据并重置编号序列（下一次从 C001 开始）
   db.clear = async () => {
     await pool.query('TRUNCATE TABLE submissions RESTART IDENTITY');
   };
@@ -87,7 +87,7 @@ if (DATABASE_URL) {
   };
   db.all = async () => readData().map((x, i) => {
     const sn = x.sn || (i + 1);
-    return { ...x, sn, number: 'S' + String(sn).padStart(3, '0') };
+    return { ...x, sn, number: 'C' + String(sn).padStart(3, '0') };
   });
   db.remove = async (id) => {
     const d = readData();
@@ -174,7 +174,7 @@ app.post('/api/submit', async (req, res) => {
     const sn = await db.insert(submission);
     res.json({
       id: submission.id,
-      number: 'S' + String(sn).padStart(3, '0'),
+      number: 'C' + String(sn).padStart(3, '0'),
       report: submission.report
     });
   } catch (e) {
@@ -223,7 +223,7 @@ app.get('/api/admin/stats', adminAuth, async (req, res) => {
   }
 });
 
-// 管理端：清空全部数据（编号重置为 S001）
+// 管理端：清空全部数据（编号重置为 C001）
 app.delete('/api/admin/submissions', adminAuth, async (req, res) => {
   try {
     await db.clear();

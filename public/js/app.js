@@ -32,7 +32,7 @@ const state = {
   scenarios: [],    // {label:key, intensity, coping}
   positions: {},    // key -> {x,y} (%)
   report: null,
-  number: null      // 问卷编号，如 S001
+  number: null      // 问卷编号，如 C001
 };
 
 const view = document.getElementById('view');
